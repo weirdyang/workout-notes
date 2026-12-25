@@ -46,7 +46,7 @@ Targets .NET 10. The app needs Node.js; Fable compiles the F# to JavaScript.
 
 ## Using the app
 
-- One note per session; the first line is the date (`2026-11-22 Sun · Push`).
+- One note per session; the first line is the date (`2026-11-22 Sun · Push`). A new note opens on the line below it; tap the first line to add a title.
 - Type `incline @ 85x6,6,6`. The key bar has `@`, `x`, `,`, your marks and `bw`, so after the name you stay on the number keyboard.
 - Start typing a name to pick from your exercises; the bar shows last session's sets and one tap fills the matching one.
 - A name you've never used is flagged as new, with the closest existing name offered ("did you mean incline?").

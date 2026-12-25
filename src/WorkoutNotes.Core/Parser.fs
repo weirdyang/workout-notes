@@ -228,6 +228,14 @@ let parseHeader (line: string) : Result<Header, string> =
 
 let private isBlankLine (line: string) = line.Trim() = ""
 
+let isEmptyNote (text: string) =
+    match text.Replace("\r\n", "\n").Split('\n') |> List.ofArray with
+    | header :: body when body |> List.forall isBlankLine ->
+        match parseHeader header with
+        | Result.Ok header -> header.Title.IsNone
+        | Result.Error _ -> isBlankLine header
+    | _ -> false
+
 let parseNote (text: string) : Result<Note, string> =
     let lines = text.Replace("\r\n", "\n").Split('\n') |> List.ofArray
 
