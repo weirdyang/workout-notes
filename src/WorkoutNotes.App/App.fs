@@ -274,7 +274,7 @@ let private withOpenNote (model: Model) f =
 
 let private removeNoteIfEmpty (model: Model) id =
     match tryFindNote model id with
-    | Some n when n.Text.Split('\n') |> Array.skip 1 |> Array.forall (fun l -> l.Trim() = "") ->
+    | Some n when Parser.isEmptyNote n.Text ->
         let notes = model.Notes |> List.filter (fun x -> x.Id <> id)
         saveNotes notes
         { model with Notes = notes } |> recomputeFromNotes (Some [])
@@ -317,7 +317,7 @@ let update (msg: Msg) (model: Model) : Model * Cmd<Msg> =
 
     | NewNote ->
         let id = newId ()
-        let text = headerFor (today ()) + " · "
+        let text = headerFor (today ()) + " · \n"
 
         let note =
             { Id = id
